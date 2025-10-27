@@ -1,6 +1,6 @@
 # Email sender (Nodemailer + EJS)
 
-Projeto simples em Node.js que envia um template EJS por e-mail usando Nodemailer.
+Projeto simples em Node.js que envia um template EJS por e-mail usando Nodemailer. Para testes locais com Mailtrap
 
 Configuração rápida
 
@@ -17,11 +17,17 @@ MAIL_TO=destino@example.com
 Você pode enviar para múltiplos destinatários definindo `MAIL_TO` com vários endereços separados por vírgula ou ponto-e-vírgula:
 
 ```
+
 # Exemplo com múltiplos destinatários (vírgula ou ponto-e-vírgula ambos funcionam):
+
 MAIL_TO="one@example.com,two@example.com"
+
 # ou
+
 MAIL_TO="one@example.com; two@example.com"
+
 ```
+
 ```
 
 2. Instale dependências:
