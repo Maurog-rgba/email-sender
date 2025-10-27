@@ -1,6 +1,2 @@
-.vscode
-**/__pycache__
-*.json
-*.xlsx
-*.csv
-**/venv
+node_modules/
+.env

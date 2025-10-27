@@ -1,53 +1,54 @@
-# scripts
+# Email sender (Nodemailer + EJS)
 
-# Python
+Projeto simples em Node.js que envia um template EJS por e-mail usando Nodemailer. Para testes locais com Mailtrap
 
-## 1. Criando um Ambiente Virtual
+Configuração rápida
 
-Antes de instalar dependências, crie um ambiente virtual para isolar pacotes do seu projeto.
+1. Copie `.env.example` para `.env` e preencha as credenciais (use Mailtrap para testes):
 
-### **Criar o ambiente virtual:**
+```
+MAIL_HOST=smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USER=YOUR_MAILTRAP_USER
+MAIL_PASS=YOUR_MAILTRAP_PASS
+MAIL_FROM="Seu Nome <from@example.com>"
+MAIL_TO=destino@example.com
 
-```bash
-python -m venv venv
+Você pode enviar para múltiplos destinatários definindo `MAIL_TO` com vários endereços separados por vírgula ou ponto-e-vírgula:
+
 ```
 
-### **Ativar o ambiente virtual:**
+# Exemplo com múltiplos destinatários (vírgula ou ponto-e-vírgula ambos funcionam):
 
-* **Windows** :
+MAIL_TO="one@example.com,two@example.com"
 
-```bash
-  venv\Scripts\activate
+# ou
+
+MAIL_TO="one@example.com; two@example.com"
+
 ```
 
-* **Linux/macOS** :
-
-```bash
-  source venv/bin/activate
 ```
 
----
-
-## 2. Instalando Dependências
-
-Caso tenha um arquivo `requirements.txt` com as dependências do projeto, instale-as com:
+2. Instale dependências:
 
 ```bash
-pip install -r requirements.txt
+npm install
 ```
 
-Caso precise gerar um novo `requirements.txt`, use:
+3. Envie um e-mail de teste:
 
 ```bash
-pip freeze > requirements.txt
+npm run send:test
 ```
 
----
+Arquivos principais
 
-3. Desativando o Ambiente Virtual
+- `mailer.js` — cria o transporter e expõe `sendMail` que renderiza um template EJS e envia o e-mail.
+- `templates/email.ejs` — template de exemplo.
+- `index.js` — executável de teste que envia um e-mail usando variáveis do `.env`.
 
-Para desativar o ambiente virtual:
+Observações
 
-```bash
-deactivate
-```
+- Para testes locais recomendo usar Mailtrap (https://mailtrap.io).
+- Não comite seu `.env` em repositórios públicos.
